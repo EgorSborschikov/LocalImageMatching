@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "dgSpecHash": "SnLQWgH0Ur4=",
+  "success": true,
+  "projectFilePath": "C:\\Study\\LocalImageMatching\\LocalImageMatching\\LocalImageMatching.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\microsoft.ml.onnxruntime\\1.29.0\\microsoft.ml.onnxruntime.1.29.0.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\microsoft.ml.onnxruntime.managed\\1.29.0\\microsoft.ml.onnxruntime.managed.1.29.0.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\microsoft.win32.systemevents\\10.0.9\\microsoft.win32.systemevents.10.0.9.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\opencvsharp4\\4.13.0.20260627\\opencvsharp4.4.13.0.20260627.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\opencvsharp4.runtime.win\\4.13.0.20260627\\opencvsharp4.runtime.win.4.13.0.20260627.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\opencvsharp4.windows\\4.13.0.20260627\\opencvsharp4.windows.4.13.0.20260627.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\opencvsharp4.wpfextensions\\4.13.0.20260627\\opencvsharp4.wpfextensions.4.13.0.20260627.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\system.drawing.common\\10.0.9\\system.drawing.common.10.0.9.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\system.memory\\4.6.3\\system.memory.4.6.3.nupkg.sha512",
+    "C:\\Users\\ihor_wals\\.nuget\\packages\\system.numerics.tensors\\9.0.0\\system.numerics.tensors.9.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

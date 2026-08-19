@@ -1,0 +1,112 @@
+﻿<Window x:Class="LocalImageMatching.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LocalImageMatching"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="Система сопоставления изображений" Height="800" Width="1400">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button x:Name="btnLoadTemplate" Content="📁 Загрузить эталон" Width="150" Height="30" Margin="5" Click="BtnLoadTemplate_Click"/>
+            <Button x:Name="btnLoadTest" Content="📁 Загрузить контрольное" Width="150" Height="30" Margin="5" Click="BtnLoadTest_Click"/>
+            <ComboBox x:Name="cmbMethod" Width="180" Height="30" Margin="5" SelectedIndex="0">
+                <ComboBoxItem Content="🔍 SIFT (точный)"/>
+                <ComboBoxItem Content="⚡ ORB (быстрый)"/>
+                <ComboBoxItem Content="🧠 SuperGlue+SuperPoint (нейросеть)"/>
+            </ComboBox>
+            <Button x:Name="btnCompare" Content="▶ Сравнить" Width="120" Height="30" Margin="5" Background="#4CAF50" Foreground="White" FontWeight="Bold" Click="BtnCompare_Click"/>
+            <Button x:Name="btnExport" Content="💾 Экспорт отчёта" Width="130" Height="30" Margin="5" Click="BtnExport_Click"/>
+        </WrapPanel>
+
+        <!-- Статистика -->
+        <Border Grid.Row="1" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Статус: Готов" x:Name="txtStatus" FontWeight="Bold" Foreground="#2196F3"/>
+                <TextBlock Grid.Column="1" Text="Совпадений: 0" x:Name="txtMatches" FontWeight="Bold"/>
+                <TextBlock Grid.Column="2" Text="Время: 0 мс" x:Name="txtTime" FontWeight="Bold"/>
+                <TextBlock Grid.Column="3" Text="Точность: 0%" x:Name="txtAccuracy" FontWeight="Bold" Foreground="#FF9800"/>
+                <TextBlock Grid.Column="4" Text="Inliers: 0" x:Name="txtInliers" FontWeight="Bold" Foreground="#4CAF50"/>
+            </Grid>
+        </Border>
+
+        <!-- Изображения -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Эталонное изображение" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Контрольное изображение" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="Результат сопоставления" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,5"/>
+
+            <Image Grid.Row="1" Grid.Column="0" x:Name="imgTemplate" Stretch="Uniform" Margin="5"/>
+            <Image Grid.Row="1" Grid.Column="1" x:Name="imgTest" Stretch="Uniform" Margin="5"/>
+            <Image Grid.Row="1" Grid.Column="2" x:Name="imgResult" Stretch="Uniform" Margin="5"/>
+        </Grid>
+
+        <!-- Графики и метрики -->
+        <Border Grid.Row="3" Background="#FAFAFA" BorderBrush="#DDDDDD" BorderThickness="1" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- График 1: Распределение расстояний -->
+                <Border Grid.Column="0" Margin="5" Background="White" BorderBrush="#CCCCCC" BorderThickness="1">
+                    <Grid>
+                        <TextBlock Text="📊 Распределение расстояний совпадений" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="5" FontWeight="Bold"/>
+                        <Canvas x:Name="canvasDistances" Margin="10,40,10,10" Background="White"/>
+                    </Grid>
+                </Border>
+
+                <!-- График 2: Метрики -->
+                <Border Grid.Column="1" Margin="5" Background="White" BorderBrush="#CCCCCC" BorderThickness="1">
+                    <Grid>
+                        <TextBlock Text="📈 Детальные метрики" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="5" FontWeight="Bold"/>
+                        <StackPanel Margin="10,40,10,10">
+                            <TextBlock x:Name="lblKeypoints1" Text="Ключевые точки (эталон): 0"/>
+                            <TextBlock x:Name="lblKeypoints2" Text="Ключевые точки (контрольное): 0"/>
+                            <TextBlock x:Name="lblMatchesRatio" Text="Соотношение совпадений: 0%"/>
+                            <TextBlock x:Name="lblAvgDistance" Text="Среднее расстояние: 0"/>
+                            <TextBlock x:Name="lblStdDev" Text="Стандартное отклонение: 0"/>
+                            <TextBlock x:Name="lblHomography" Text="Гомография: вычислена"/>
+                            <ProgressBar x:Name="progressMatch" Height="20" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="0"/>
+                            <TextBlock Text="Качество совпадения" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Экспорт -->
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10">
+                    <Button Content="📊 Показать гистограмму" Width="160" Height="35" Margin="0,5" Click="BtnShowHistogram_Click"/>
+                    <Button Content="📋 Копировать метрики" Width="160" Height="35" Margin="0,5" Click="BtnCopyMetrics_Click"/>
+                    <Button Content="🔄 Сбросить всё" Width="160" Height="35" Margin="0,5" Click="BtnReset_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

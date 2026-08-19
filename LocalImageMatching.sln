@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalImageMatching", "LocalImageMatching\LocalImageMatching.csproj", "{0EBDB0AB-F1A0-45FF-B9B7-25C7DCED56ED}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0EBDB0AB-F1A0-45FF-B9B7-25C7DCED56ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0EBDB0AB-F1A0-45FF-B9B7-25C7DCED56ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0EBDB0AB-F1A0-45FF-B9B7-25C7DCED56ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0EBDB0AB-F1A0-45FF-B9B7-25C7DCED56ED}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {814F9D75-F5F6-4039-B97F-9B9DE6711DF3}
+	EndGlobalSection
+EndGlobal
